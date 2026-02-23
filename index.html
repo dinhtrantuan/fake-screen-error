@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>System Update</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000; font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        
+        /* Hình nền giả lập iPhone */
+        .iphone-bg {
+            width: 100%; height: 100%;
+            background: url('https://i.imgur.com/8Km9tLL.png') no-repeat center center;
+            background-size: cover; filter: blur(5px);
+            position: absolute; z-index: 1;
+        }
+
+        /* Overlay đen mờ khi báo lỗi */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 2;
+        }
+
+        /* Hộp thoại thông báo lỗi chuẩn iOS */
+        .alert-box {
+            position: relative; z-index: 3;
+            width: 270px; background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(15px); border-radius: 14px;
+            text-align: center; animation: zoomIn 0.2s ease-out;
+        }
+
+        .alert-content { padding: 20px; border-bottom: 0.5px solid #adadad; }
+        .alert-title { font-size: 17px; font-weight: 600; color: #000; margin-bottom: 5px; }
+        .alert-msg { font-size: 13px; color: #000; line-height: 1.4; }
+
+        .alert-btn {
+            padding: 12px; color: #007aff; font-size: 17px;
+            font-weight: 600; cursor: pointer; text-decoration: none; display: block;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(1.2); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Nút giả lập để lừa nhấn */
+        .fake-record-btn {
+            position: absolute; bottom: 100px;
+            width: 70px; height: 70px; background: red;
+            border-radius: 50%; border: 5px solid white;
+            z-index: 4; cursor: pointer;
+        }
+    </style>
+</head>
+<body onclick="showAlert()">
+
+    <div class="iphone-bg"></div>
+    <div class="overlay" id="overlay" style="display:none;"></div>
+
+    <div class="alert-box" id="alert" style="display:none;">
+        <div class="alert-content">
+            <div class="alert-title">Ghi màn hình bị lỗi</div>
+            <div class="alert-msg">Tính năng Ghi màn hình không khả dụng do xung đột tài nguyên hệ thống (Error Code: 0x8470). Vui lòng khởi động lại thiết bị.</div>
+        </div>
+        <div class="alert-btn" onclick="hideAlert(event)">OK</div>
+    </div>
+
+    <div class="fake-record-btn"></div>
+
+    <script>
+        function showAlert() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('alert').style.display = 'block';
+        }
+
+        function hideAlert(e) {
+            e.stopPropagation();
+            // Lừa người dùng bằng cách hiện lại lỗi sau 1 giây
+            document.getElementById('alert').style.display = 'none';
+            setTimeout(showAlert, 1000);
+        }
+
+        // Tự động yêu cầu Fullscreen khi mở
+        document.documentElement.requestFullscreen().catch(() => {});
+    </script>
+</body>
+</html>
